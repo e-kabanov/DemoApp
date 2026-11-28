@@ -1,0 +1,26 @@
+@model Order
+@{ ViewData["Title"] = $"Заказ №{Model.Id}"; }
+
+<h2>Заказ №@Model.Id</h2>
+<p><b>Пользователь:</b> @Model.User.FullName</p>
+<p><b>Дата:</b> @Model.OrderDate.ToString("dd.MM.yyyy")</p>
+<p><b>Статус:</b> @Model.Status.Name</p>
+<p><b>Пункт выдачи:</b> @Model.PickupPoint.Address</p>
+<p><b>Код получения:</b> @Model.PickupCode</p>
+
+<h4 class="mt-4">Позиции</h4>
+<table class="table">
+    <thead><tr><th>Артикул</th><th>Товар</th><th>Кол-во</th><th>Цена</th><th>Сумма</th></tr></thead>
+    <tbody>
+    @foreach (var i in Model.Items)
+    {
+        <tr>
+            <td>@i.Product.Article</td>
+            <td>@i.Product.Name</td>
+            <td>@i.Quantity</td>
+            <td>@i.Product.Price.ToString("C")</td>
+            <td>@(i.Product.Price * i.Quantity).ToString("C")</td>
+        </tr>
+    }
+    </tbody>
+</table>

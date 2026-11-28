@@ -1,0 +1,52 @@
+@model IEnumerable<Order>
+@{ 
+    ViewData["Title"] = "Заказы";
+    var userName = ViewData["UserName"] as string;
+}
+
+<h2>@(userName != null ? $"Заказы пользователя: {userName}" : "Мои заказы")</h2>
+
+@if (!Model.Any())
+{
+    <p>Заказов нет.</p>
+}
+else
+{
+    foreach (var o in Model)
+    {
+        <div class="card mb-3">
+            <div class="card-header d-flex justify-content-between">
+                <span><b>Заказ №@o.Id</b> от @o.OrderDate.ToString("dd.MM.yyyy")</span>
+                <span class="badge bg-info">@o.Status.Name</span>
+            </div>
+            <div class="card-body">
+                <p class="mb-1"><b>Пункт выдачи:</b> @o.PickupPoint.Address</p>
+                <p class="mb-1"><b>Код получения:</b> @o.PickupCode</p>
+                @if (o.DeliveryDate.HasValue)
+                {
+                    <p class="mb-1"><b>Дата доставки:</b> @o.DeliveryDate.Value.ToString("dd.MM.yyyy")</p>
+                }
+                <table class="table table-sm mt-3 mb-0">
+                    <thead>
+                        <tr>
+                            <th>Артикул</th><th>Товар</th><th>Кол-во</th><th>Цена</th><th>Сумма</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var item in o.Items)
+                    {
+                        var sum = item.Quantity * item.Product.Price;
+                        <tr>
+                            <td>@item.Product.Article</td>
+                            <td>@item.Product.Name</td>
+                            <td>@item.Quantity</td>
+                            <td>@item.Product.Price.ToString("C")</td>
+                            <td>@sum.ToString("C")</td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+}

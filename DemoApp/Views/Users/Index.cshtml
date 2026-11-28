@@ -1,0 +1,24 @@
+@model IEnumerable<User>
+@{ ViewData["Title"] = "Пользователи"; }
+
+<h2>Пользователи</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th><th>ФИО</th><th>Логин</th><th>Роль</th><th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var u in Model)
+    {
+        <tr>
+            <td>@u.Id</td>
+            <td>@u.FullName</td>
+            <td>@u.Login</td>
+            <td>@u.Role.Name</td>
+            <td><a asp-action="Orders" asp-route-id="@u.Id">Заказы</a></td>
+        </tr>
+    }
+    </tbody>
+</table>
